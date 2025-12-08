@@ -1,0 +1,21 @@
+{
+  "name": "soroban-smart-wallet-poc",
+  "version": "1.0.0",
+  "description": "Proof of Concept for Soroban Smart Wallets",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "contracts/*"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev --workspace=apps/backend",
+    "dev:web": "npm run dev --workspace=apps/web",
+    "build:backend": "npm run build --workspace=apps/backend",
+    "build:web": "npm run build --workspace=apps/web",
+    "build": "npm run build:backend && npm run build:web"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "packageManager": "npm@10.9.2"
+}

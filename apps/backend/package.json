@@ -1,0 +1,43 @@
+{
+  "name": "@soroban-wallet/backend",
+  "version": "1.0.0",
+  "description": "Backend server for Soroban Smart Wallet POC",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "lint": "eslint src --fix",
+    "migration:run": "tsx src/scripts/run-migrations.ts",
+    "migration:revert": "tsx src/scripts/revert-migration.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@simplewebauthn/server": "^13.2.2",
+    "@stellar/stellar-sdk": "^14.4.1",
+    "@types/big.js": "^6.2.2",
+    "base64url": "^3.0.1",
+    "better-sqlite3": "^12.5.0",
+    "big.js": "^7.0.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.1",
+    "express-async-errors": "^3.1.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.5",
+    "eslint": "^9.39.1",
+    "eslint-plugin-simple-import-sort": "^12.1.1",
+    "globals": "^15.15.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.48.1"
+  }
+}
