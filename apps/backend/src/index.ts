@@ -2,12 +2,14 @@ import "express-async-errors";
 
 import cors from "cors";
 import dotenv from "dotenv";
-import express, { Request, Response } from "express";
+import express, { NextFunction, Request, Response } from "express";
 
 import { CreateWalletEndpoint } from "./api/create-wallet";
 import { CreateWalletOptionsEndpoint } from "./api/create-wallet-options";
 import { FundWalletEndpoint } from "./api/fund-wallet";
 import { GetBalanceEndpoint } from "./api/get-balance";
+import { RecoverWalletEndpoint } from "./api/recover-wallet";
+import { RecoverWalletOptionsEndpoint } from "./api/recover-wallet-options";
 import { SignInEndpoint } from "./api/sign-in";
 import { SignInOptionsEndpoint } from "./api/sign-in-options";
 import { TransferEndpoint } from "./api/transfer";
@@ -143,8 +145,30 @@ app.post("/api/transfer", async (req: Request, res: Response) => {
   await transferEndpoint.executeHttp(req, res);
 });
 
+// Recover wallet endpoints
+app.get(
+  "/api/recover-wallet-options/:email",
+  async (req: Request, res: Response) => {
+    const recoverWalletOptionsEndpoint = new RecoverWalletOptionsEndpoint(
+      userRepository,
+      passkeyRepository,
+      webauthnRegistrationHelper
+    );
+    await recoverWalletOptionsEndpoint.executeHttp(req, res);
+  }
+);
+app.post("/api/recover-wallet", async (req: Request, res: Response) => {
+  const recoverWalletEndpoint = new RecoverWalletEndpoint(
+    sorobanService,
+    webauthnRegistrationHelper,
+    userRepository,
+    passkeyRepository
+  );
+  await recoverWalletEndpoint.executeHttp(req, res);
+});
+
 // Error handling middleware
-app.use((err: Error, req: Request, res: Response) => {
+app.use((err: Error, req: Request, res: Response, _next: NextFunction) => {
   console.error("❌ Error:", err.message);
   res.status(400).json({ error: err.message });
 });

@@ -35,8 +35,8 @@ export class CreateWalletEndpoint {
 
     this.factoryContractId = getValueFromEnv("WALLET_FACTORY_CONTRACT_ID");
     this.networkPassphrase = getValueFromEnv("STELLAR_NETWORK_PASSPHRASE");
-    this.recoveryWalletPublicKey = Keypair.fromPublicKey(
-      getValueFromEnv("RECOVERY_WALLET_PUBLIC_KEY")
+    this.recoveryWalletPublicKey = Keypair.fromSecret(
+      getValueFromEnv("RECOVERY_WALLET_SECRET_KEY")
     ).publicKey();
   }
 

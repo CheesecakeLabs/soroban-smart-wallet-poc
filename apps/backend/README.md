@@ -44,8 +44,8 @@ STELLAR_MAX_FEE="10000000"
 # Secret key for the operations wallet (funds transactions)
 OPEX_WALLET_SECRET_KEY="S..."
 
-# Public key for the recovery wallet
-RECOVERY_WALLET_PUBLIC_KEY="G..."
+# Secret key, its public key is used for the recovery wallet
+RECOVERY_WALLET_SECRET_KEY="S..."
 
 # Contract IDs (deployed on testnet)
 WALLET_FACTORY_CONTRACT_ID="C..."
@@ -63,7 +63,7 @@ NATIVE_TOKEN_CONTRACT_ID="CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCY
 | `STELLAR_NETWORK_PASSPHRASE` | Stellar network passphrase |
 | `STELLAR_MAX_FEE` | Maximum fee for transactions (in stroops) |
 | `OPEX_WALLET_SECRET_KEY` | Secret key of the wallet that pays for transactions |
-| `RECOVERY_WALLET_PUBLIC_KEY` | Public key set as recovery signer on new wallets |
+| `RECOVERY_WALLET_SECRET_KEY` | Secret key, its public key is set as recovery signer on new wallets |
 | `WALLET_FACTORY_CONTRACT_ID` | Deployed factory contract address |
 | `NATIVE_TOKEN_CONTRACT_ID` | Native XLM token contract (SAC) address |
 

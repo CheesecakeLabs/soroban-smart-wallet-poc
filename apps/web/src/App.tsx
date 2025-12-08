@@ -3,11 +3,12 @@ import { useState } from "react";
 import { useCreateWallet } from "./queries/use-create-wallet";
 import { useFundWallet } from "./queries/use-fund-wallet";
 import { useGetBalance } from "./queries/use-get-balance";
+import { useRecoverWallet } from "./queries/use-recover-wallet";
 import { useSignIn } from "./queries/use-sign-in";
 import { useTransfer } from "./queries/use-transfer";
 import { useAuthStore } from "./store";
 
-type AuthMode = "create" | "signin";
+type AuthMode = "create" | "signin" | "recover";
 
 function App() {
   const [email, setEmail] = useState("");
@@ -34,6 +35,17 @@ function App() {
   });
 
   const { mutate: signIn, isPending: isSigningIn } = useSignIn({
+    onSuccess: (data) => {
+      setAuth(data.walletAddress, email);
+      setEmail("");
+    },
+    onError: (error: any) => {
+      const message = error.response?.data?.error || error.message;
+      alert(`Error: ${message}`);
+    },
+  });
+
+  const { mutate: recoverWallet, isPending: isRecovering } = useRecoverWallet({
     onSuccess: (data) => {
       setAuth(data.walletAddress, email);
       setEmail("");
@@ -81,7 +93,7 @@ function App() {
     },
   });
 
-  const isPending = isCreating || isSigningIn;
+  const isPending = isCreating || isSigningIn || isRecovering;
 
   const handleFundWallet = () => {
     if (!walletAddress) return;
@@ -104,8 +116,10 @@ function App() {
 
     if (authMode === "create") {
       createWallet({ email });
-    } else {
+    } else if (authMode === "signin") {
       signIn({ email });
+    } else {
+      recoverWallet({ email });
     }
   };
 
@@ -127,9 +141,7 @@ function App() {
           {isAuthenticated ? (
             <div className="bg-white rounded-lg shadow-lg p-6">
               <div className="flex items-center justify-between mb-6">
-                <h2 className="text-2xl font-semibold text-gray-800">
-                  Welcome
-                </h2>
+                <h2 className="text-xl font-semibold text-gray-800">Welcome</h2>
                 <div className="flex items-center gap-3">
                   <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">
                     <span className="w-2 h-2 bg-green-500 rounded-full mr-2" />
@@ -402,6 +414,17 @@ function App() {
                 >
                   Sign In
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setAuthMode("recover")}
+                  className={`flex-1 py-3 text-sm font-medium border-b-2 transition-colors ${
+                    authMode === "recover"
+                      ? "border-indigo-600 text-indigo-600"
+                      : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+                  }`}
+                >
+                  Recover
+                </button>
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-4">
@@ -452,12 +475,16 @@ function App() {
                       </svg>
                       {authMode === "create"
                         ? "Creating Wallet..."
-                        : "Signing In..."}
+                        : authMode === "signin"
+                        ? "Signing In..."
+                        : "Recovering..."}
                     </>
                   ) : authMode === "create" ? (
                     "Create Wallet"
-                  ) : (
+                  ) : authMode === "signin" ? (
                     "Sign In"
+                  ) : (
+                    "Recover Wallet"
                   )}
                 </button>
               </form>
@@ -474,7 +501,7 @@ function App() {
                       Sign in
                     </button>
                   </>
-                ) : (
+                ) : authMode === "signin" ? (
                   <>
                     Don&apos;t have a wallet?{" "}
                     <button
@@ -483,6 +510,17 @@ function App() {
                       className="text-indigo-600 hover:text-indigo-700 font-medium"
                     >
                       Create one
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    Remember your passkey?{" "}
+                    <button
+                      type="button"
+                      onClick={() => setAuthMode("signin")}
+                      className="text-indigo-600 hover:text-indigo-700 font-medium"
+                    >
+                      Sign in
                     </button>
                   </>
                 )}
